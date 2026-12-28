@@ -1,14 +1,24 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import crypto from 'crypto';
 import { Request } from 'express';
 import { env } from '../config/env';
 import { cloudinary } from '../config/cloudinary';
+import { AppError } from '../utils/AppError';
 
-const UPLOAD_DIR = path.resolve(__dirname, '../../uploads');
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const IS_VERCEL = Boolean(process.env.VERCEL);
+export const UPLOAD_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'writely-uploads')
+  : path.resolve(__dirname, '../../uploads');
+
+try {
+  if (!fs.existsSync(UPLOAD_DIR)) {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  }
+} catch {
+  // Ignore read-only filesystem errors in serverless environments
 }
 
 const ALLOWED_MIME = new Set([
@@ -64,6 +74,14 @@ export async function storeImage(
       );
       stream.end(file.buffer);
     });
+  }
+
+  if (IS_VERCEL) {
+    // Vercel serverless disk is ephemeral — embed as data URI or require Cloudinary
+    throw new AppError(
+      'Image uploads on Vercel require Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) — or paste an image URL directly.',
+      503
+    );
   }
 
   // Zero-config local disk fallback served via /uploads
