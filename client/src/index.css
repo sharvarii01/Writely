@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 23% 97%;      /* Warm editorial paper #FAF9F6 */
+    --foreground: 30 9% 10%;       /* Deep warm ink #1B1917 */
+    --card: 0 0% 100%;             /* Pure reading sheet #FFFFFF */
+    --card-foreground: 30 9% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 9% 10%;
+    --primary: 158 43% 21%;        /* Editorial forest green #1F4E3D */
+    --primary-foreground: 40 30% 98%;
+    --secondary: 38 18% 93%;       /* Soft parchment #F0EDE7 */
+    --secondary-foreground: 30 9% 16%;
+    --muted: 38 18% 93%;
+    --muted-foreground: 34 7% 41%; /* Warm slate #6F6A61 */
+    --accent: 38 22% 91%;
+    --accent-foreground: 158 43% 21%;
+    --destructive: 0 65% 44%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 18% 88%;          /* Hairline #E5E0D7 */
+    --input: 38 18% 85%;
+    --ring: 158 43% 21%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* TipTap Editorial Canvas */
+.ProseMirror {
+  outline: none;
+  min-height: 360px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.65;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror pre {
+  background: #1b1a17;
+  color: #f3f2ee;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid #1f4e3d;
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: #3f3b35;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1.5rem auto;
+  display: block;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid hsl(var(--border));
+  margin: 2rem 0;
+}
